@@ -331,6 +331,22 @@ ScanJob::Private::init(const ScanSettingsXml& settings, bool autoselectFormat, c
 
   applyDeviceOptions(options);
 
+  // brscan4 reports its -y 0..355.6 mm coordinate ceiling as the platen
+  // length, so a client that seats a page against the advertised end asks
+  // for an offset that runs off the glass and the device obeys, losing the
+  // leading edge. Where the true length is configured, keep the requested
+  // region inside it: shift it back before shrinking it.
+  if (inputSource == "Platen" && mDeviceOptions.platen_height_limit_mm > 0) {
+    double limit_px = mDeviceOptions.platen_height_limit_mm * mRes_dpi / 25.4;
+    if (mHeight_px > limit_px)
+      mHeight_px = limit_px;
+    if (mTop_px + mHeight_px > limit_px) {
+      mTop_px = (limit_px > mHeight_px) ? limit_px - mHeight_px : 0;
+      std::clog << "platen region clamped to " << limit_px
+                << " px: top=" << mTop_px << " height=" << mHeight_px << std::endl;
+    }
+  }
+
   if (err) {
     mState = aborted;
     mStateReason = err;

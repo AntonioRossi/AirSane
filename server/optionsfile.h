@@ -39,6 +39,7 @@ public:
   {
     std::string icon, note;
     double gray_gamma = 1.0, color_gamma = 1.0;
+    double platen_height_limit_mm = 0;
     bool synthesize_gray = false;
     RawOptions sane_options;
   };

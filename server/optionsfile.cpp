@@ -101,6 +101,8 @@ OptionsFile::scannerOptions(const Scanner* pScanner) const
       processedOptions.gray_gamma = ::atof(option.second.c_str());
     else if (option.first == "color-gamma")
       processedOptions.color_gamma = ::atof(option.second.c_str());
+    else if (option.first == "platen-height-limit")
+      processedOptions.platen_height_limit_mm = ::atof(option.second.c_str());
     else if (option.first == "synthesize-gray")
       processedOptions.synthesize_gray = (option.second == "true" || option.second == "yes");
     else
